@@ -71,14 +71,17 @@ do
 	-- CHAPTER 2: Built-in keybinds
 
 	-- Split configuration
-	vim.keymap.set("n", "<leader>hs", "<cmd>:split <CR>", { desc = "[H]orizontally [S]plit window" })
-	vim.keymap.set("n", "<leader>vs", "<cmd>:vsplit <CR>", { desc = "[V]ertically [S]plit window" })
+	vim.keymap.set("n", "<leader>vs", "<cmd>:split <CR>", { desc = "[H]orizontally [S]plit window" })
+	vim.keymap.set("n", "<leader>hs", "<cmd>:vsplit <CR>", { desc = "[V]ertically [S]plit window" })
 
 	-- Display error message in pop-up window
 	vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, { desc = "Open [e]rror window" })
 
   -- Open explorer (netrw)
 	vim.keymap.set("n", "<leader>E", "<cmd>:Explore<CR>", { desc = "Open [E]xplore" })
+
+  -- Open terminal (built-in)
+	vim.keymap.set("n", "<leader>T", "<cmd>:term<CR>", { desc = "Open [T]erm" })
 
 	-- Diagnostic keymaps
 	vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagnostic [Q]uickfix list" })
@@ -109,8 +112,9 @@ do
 		gh("hrsh7th/cmp-buffer"),
 		gh("hrsh7th/cmp-path"),
 		gh("stevearc/conform.nvim"),
-    gh("nyoom-engineering/oxocarbon.nvim"),
     gh("vague-theme/vague.nvim"),
+    gh("tpope/vim-fugitive"),
+    gh("sindrets/diffview.nvim"),
 	})
 
   --# Aesthetics
@@ -264,11 +268,21 @@ do
 	--# Code formatter
 	require("conform").setup({
 		formatters_by_ft = {
-			python = { "black" },
+			python = { "black"},
+      erlang = { "efmt" },
 		},
 	})
 
 	vim.keymap.set({ "n", "v" }, "<leader>fm", function()
 		require("conform").format({ async = true, lsp_format = "fallback" })
 	end, { desc = "Format buffer" })
+
+  -- Setup diff view
+  require("diffview").setup({
+    enhanced_diff_hl = true,
+    view = {
+      default = { layout = "diff2_horizontal"}
+    }
+  })
+
 end

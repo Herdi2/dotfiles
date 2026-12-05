@@ -4,4 +4,12 @@ BLUE="$(tput setaf 4)"
 RESET="$(tput sgr0)"
 
 PROMPT_DIRTRIM=3 # Path shortener
-PS1="\[${GREEN}\]\u[\$?]:\[${RESET}\]\[${BLUE}\]\w\\\$\[${RESET}\] "
+
+git_branch() {
+    local branch
+    branch=$(git symbolic-ref --short -q HEAD 2>/dev/null \
+          || git rev-parse --short HEAD 2>/dev/null) || return
+    printf '(%s)' "$branch"
+}
+
+PS1="\[${BLUE}\][\w]\[${RESET}\]\[${GREEN}\]\$(git_branch)\[${RESET}\]> "
