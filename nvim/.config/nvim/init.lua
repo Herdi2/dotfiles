@@ -16,6 +16,9 @@ do
 	vim.o.number = true
 	vim.o.relativenumber = true
 
+  -- 80 Chars limit 
+  vim.o.colorcolumn = "80"
+
 	-- Use rounded pop-up borders
 	vim.o.winborder = "rounded"
 
